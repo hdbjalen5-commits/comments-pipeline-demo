@@ -81,12 +81,58 @@
         button:hover {
             background-color: #365b80;
         }
+
+        .filter-form {
+            margin-bottom: 20px;
+        }
+
+        .clear-filter {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 12px 20px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .clear-filter:hover {
+            background-color: #555d65;
+        }
+
+        .comment-summary {
+            font-weight: bold;
+            color: #243b55;
+            margin-bottom: 15px;
+        }
     </style>
 
 </head>
 <body>
     <div class="container">
         <h1>Welcome to the CST-323 comments application!</h1>
+
+
+        <!-- Filter comments by author -->
+        <form th:action="@{/}" method="get" class="filter-form">
+            <div class="mb-3">
+                <label for="authorFilter">Filter by Author</label>
+                <input type="text"
+                      id="authorFilter"
+                      name="author"
+                      th:value="${authorFilter}"
+                      placeholder="Enter author's name">
+            </div>
+
+            <button type="submit">Filter</button>
+            <a th:href="@{/}" class="clear-filter">Clear Filter</a>
+        </form>
+
+        <!-- Comment count summary -->
+        <p class="comment-summary">
+            Showing <span th:text="${displayedCount}"></span>
+            of <span th:text="${totalCount}"></span> comments
+        </p>
 
        <!-- Table of comments -->
         <table class="table">
