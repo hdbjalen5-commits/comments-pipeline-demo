@@ -2,6 +2,7 @@ package edu.shadsluiter.comments.data;
  
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDateTime;
 
 import edu.shadsluiter.comments.model.AppComment;
 
@@ -29,14 +30,15 @@ public class CommentsDAO {
         this.nextId = 4;
     }   
 
-
     public void addComment(AppComment comment) {
         comment.setId(nextId++);
+        comment.setCreatedAt(LocalDateTime.now());
         comments.add(comment);
     }
 
     public void addComment(String author, String content) {
-        AppComment newComment = new AppComment(nextId++, author, content );
+        AppComment newComment = new AppComment(nextId++, author, content);
+        newComment.setCreatedAt(LocalDateTime.now());
         comments.add(newComment);
     }
 

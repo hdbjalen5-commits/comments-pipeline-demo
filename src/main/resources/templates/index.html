@@ -88,13 +88,14 @@
     <div class="container">
         <h1>Welcome to the CST-323 comments application!</h1>
 
-        <!-- Table of comments -->
+       <!-- Table of comments -->
         <table class="table">
             <thead>
                 <tr>
                     <th scope="col">ID</th>
                     <th scope="col">Author</th>
                     <th scope="col">Comment</th>
+                    <th scope="col">Submitted At</th>
                 </tr>
             </thead>
             <tbody>
@@ -102,6 +103,7 @@
                     <td th:text="${comment.id}"></td>
                     <td th:text="${comment.author}"></td>
                     <td th:text="${comment.content}"></td>
+                    <td th:text="${#temporals.format(comment.createdAt, 'MM/dd/yyyy HH:mm:ss')}"></td>
                 </tr>
             </tbody>
         </table>
